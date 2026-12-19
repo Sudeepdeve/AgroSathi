@@ -4,7 +4,7 @@
 
 **किसानको साथी, प्रविधिको साथ।**
 
-\<p align="center">   \<strong>Bridging Traditional Agriculture with Modern Technology\</strong> \</p>
+Bridging Traditional Agriculture with Modern Technology
 
 AgroSathi is an integrated Smart Agriculture initiative focused on transforming traditional farming into a more connected, intelligent, and technology-driven agricultural ecosystem.
 
