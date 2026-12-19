@@ -26,7 +26,8 @@
 
 // ---------- Motor Control Variables ----------
 
-int motorSpeed = 180; // PWM speed (0-255)
+int motorSpeed = 180;                   // PWM speed (0-255)
+const float obstacleThresholdCm = 25.0; // Added: safe stopping distance
 
 // ---------- Sensor Variables ----------
 
@@ -42,7 +43,7 @@ bool obstacleDetected = false;
 unsigned long lastTelemetryMillis = 0;
 const unsigned long telemetryIntervalMs = 2000;
 
-// ---------- Stub Helpers (Commit Placeholder) ----------
+// ---------- Helpers ----------
 
 void stopMotors()
 {
@@ -55,12 +56,30 @@ void stopMotors()
     carRunning = false;
 }
 
+// Added: Basic forward drive helper
+void moveForward()
+{
+    digitalWrite(IN1, HIGH);
+    digitalWrite(IN2, LOW);
+    digitalWrite(IN3, HIGH);
+    digitalWrite(IN4, LOW);
+    analogWrite(ENA, motorSpeed);
+    analogWrite(ENB, motorSpeed);
+    carRunning = true;
+}
+
 void readSensorsStub()
 {
-    // TODO: Replace with real DHT11 & ultrasonic reads
-    duration = 0;
-    distance = -1.0;
-    obstacleDetected = false;
+    // Added: Real ultrasonic distance measurement
+    digitalWrite(TRIG_PIN, LOW);
+    delayMicroseconds(2);
+    digitalWrite(TRIG_PIN, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(TRIG_PIN, LOW);
+
+    duration = pulseIn(ECHO_PIN, HIGH, 30000); // 30ms timeout (~5m max)
+    distance = (duration > 0) ? (duration * 0.0343 / 2.0) : -1.0;
+    obstacleDetected = (distance > 0 && distance < obstacleThresholdCm);
 }
 
 void syncMobileAppStub()
@@ -70,7 +89,9 @@ void syncMobileAppStub()
     Serial.print(" H=");
     Serial.print(humidity);
     Serial.print(" D=");
-    Serial.println(distance);
+    Serial.print(distance);
+    Serial.print(" OBS=");
+    Serial.println(obstacleDetected ? "YES" : "NO"); // Added: obstacle flag
 }
 
 // ---------- Setup Function ----------
@@ -107,14 +128,14 @@ void loop()
 {
     unsigned long now = millis();
 
-    // Motor control logic stub
+    // Sensor reading logic
+    readSensorsStub();
+
+    // Motor control logic
     if (!carRunning || obstacleDetected)
     {
         stopMotors();
     }
-
-    // Sensor reading logic stub
-    readSensorsStub();
 
     // Communication with mobile application stub
     if (now - lastTelemetryMillis >= telemetryIntervalMs)
