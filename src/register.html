@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Farmer Account — AgroSathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Brand Aside -->
+    <aside class="auth-aside">
+      <div class="auth-aside-top">
+        <a href="index.html" class="brand brand-light">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </span>
+          <span>AgroSathi</span>
+        </a>
+      </div>
+
+      <div class="auth-aside-body">
+        <h1>Create Your Demo Farm Workspace</h1>
+        <p>Set up a farmer profile and get your own isolated agricultural inventory and live monitoring dashboard inside this browser.</p>
+        <div class="auth-benefits">
+          <div class="auth-benefit">
+            <span class="auth-benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span>Unique local farmer ID separates your farm records</span>
+          </div>
+          <div class="auth-benefit">
+            <span class="auth-benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span>Instant access to Live Monitoring &amp; Inventory</span>
+          </div>
+          <div class="auth-benefit">
+            <span class="auth-benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span>Zero backend setup required to demonstrate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-aside-foot">
+        Smart Farming. Better Decisions. Sustainable Future.
+      </div>
+    </aside>
+
+    <!-- Registration Form Area -->
+    <main class="auth-main">
+      <div class="auth-card auth-card-wide">
+        <a href="index.html" class="back-home-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+          </svg>
+          Back to AgroSathi Home
+        </a>
+
+        <div class="auth-card-header">
+          <h2>Farmer Registration</h2>
+          <p>Create a frontend-only demonstration account to explore AgroSathi.</p>
+        </div>
+
+        <div class="alert alert-warning" style="margin-bottom: 18px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+          </svg>
+          <div>
+            <strong>Frontend Demonstration Only:</strong> Accounts are stored in this browser's <code>localStorage</code> and are not secure for real multi-user production use. Never enter real passwords or sensitive personal information.
+          </div>
+        </div>
+
+        <div id="register-alert" class="alert alert-hidden" role="alert" style="margin-bottom: 16px;"></div>
+
+        <form id="register-form" class="auth-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-name" class="form-label">Farmer Name <span class="required">*</span></label>
+              <input type="text" id="reg-name" class="form-control" placeholder="e.g., Sita Gurung" required>
+              <span class="form-error" id="reg-name-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email" class="form-label">Email Address <span class="required">*</span></label>
+              <input type="email" id="reg-email" class="form-control" placeholder="farmer@example.com" required>
+              <span class="form-error" id="reg-email-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-phone" class="form-label">Phone Number <span class="optional">(optional)</span></label>
+              <input type="tel" id="reg-phone" class="form-control" placeholder="e.g., +977 98XXXXXXXX">
+              <span class="form-error" id="reg-phone-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-farm-name" class="form-label">Farm Name <span class="required">*</span></label>
+              <input type="text" id="reg-farm-name" class="form-control" placeholder="e.g., Sunrise Organic Farm" required>
+              <span class="form-error" id="reg-farm-name-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-farm-location" class="form-label">Farm Location <span class="required">*</span></label>
+              <input type="text" id="reg-farm-location" class="form-control" placeholder="e.g., Pokhara, Kaski" required>
+              <span class="form-error" id="reg-farm-location-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-farm-size" class="form-label">Farm Size <span class="required">*</span></label>
+              <input type="text" id="reg-farm-size" class="form-control" placeholder="e.g., 2 Acres or 5 Ropani" required>
+              <span class="form-error" id="reg-farm-size-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-farm-type" class="form-label">Farm Type <span class="required">*</span></label>
+            <select id="reg-farm-type" class="form-control" required>
+              <option value="">Select farm type…</option>
+              <option value="Greenhouse">Greenhouse</option>
+              <option value="Greenhouse & Mixed Crop">Greenhouse &amp; Mixed Crop</option>
+              <option value="Crop Farming">Crop Farming</option>
+              <option value="Vegetable Farm">Vegetable Farm</option>
+              <option value="Hydroponics">Hydroponics</option>
+              <option value="Orchard / Fruit Farm">Orchard / Fruit Farm</option>
+              <option value="Mixed Agriculture">Mixed Agriculture</option>
+            </select>
+            <span class="form-error" id="reg-farm-type-error"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-password" class="form-label">Demo Password <span class="required">*</span></label>
+              <input type="password" id="reg-password" class="form-control" placeholder="Min. 6 characters (demo only)" required>
+              <span class="form-error" id="reg-password-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-confirm" class="form-label">Confirm Password <span class="required">*</span></label>
+              <input type="password" id="reg-confirm" class="form-control" placeholder="Re-enter demo password" required>
+              <span class="form-error" id="reg-confirm-error"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top: 6px;">
+            Create Demo Farmer Account
+          </button>
+        </form>
+
+        <p class="auth-footer-link">
+          Already have a demo account? <a href="login.html">Sign in here</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

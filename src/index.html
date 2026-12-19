@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroSathi — Smart Farming. Better Decisions. Sustainable Future.</title>
+  <meta name="description" content="AgroSathi connects agriculture with intelligent IoT monitoring, farmer profile management, and agricultural inventory tracking.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body id="home">
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="AgroSathi Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span>AgroSathi</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Farmer Login</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+
+      <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#about">About</a>
+    <div class="mobile-menu-actions">
+      <a href="login.html" class="btn btn-secondary btn-block">Farmer Login</a>
+      <a href="register.html" class="btn btn-primary btn-block">Get Started</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">
+            <span class="dot dot-pulse" style="color: var(--green-600);"></span>
+            Smart Farming. Better Decisions. Sustainable Future.
+          </span>
+          <h1 class="hero-title">Empowering Farmers Through <span>Smart Technology</span></h1>
+          <p class="hero-desc">
+            AgroSathi connects agriculture with intelligent IoT monitoring, helping farmers understand their farm conditions and manage agricultural resources efficiently.
+          </p>
+          <div class="hero-cta">
+            <a href="register.html" class="btn btn-primary btn-lg">
+              Get Started
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#features" class="btn btn-secondary btn-lg">Explore Features</a>
+          </div>
+          <div class="hero-highlights">
+            <div class="hero-highlight">
+              <strong>Real-Time MQTT</strong>
+              <span>Direct ESP32 &amp; HiveMQ WSS telemetry</span>
+            </div>
+            <div class="hero-highlight">
+              <strong>Farm Profiles</strong>
+              <span>Organized farm &amp; crop records</span>
+            </div>
+            <div class="hero-highlight">
+              <strong>Smart Inventory</strong>
+              <span>Seeds, fertilizers, tools &amp; gear</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <img src="assets/images/hero-smart-farm.svg" alt="Smart agriculture landscape featuring a modern glass greenhouse connected to IoT field sensors">
+          </div>
+
+          <div class="hero-float-card hero-float-top">
+            <div class="hero-float-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>
+              </svg>
+            </div>
+            <div>
+              <strong>ESP32 Telemetry Ready</strong>
+              <small>Live MQTT over secure WebSockets</small>
+            </div>
+          </div>
+
+          <div class="hero-float-card hero-float-bottom">
+            <div class="hero-float-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Resource Tracking</strong>
+              <small>Manage crops, seeds &amp; tools easily</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section section-white" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Core Capabilities</span>
+          <h2 class="section-title">Everything a Modern Farm Needs in One Workspace</h2>
+          <p class="section-subtitle">
+            Three tightly integrated modules designed for clarity in the field, on desktop dashboards, and on mobile devices.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>
+              </svg>
+            </div>
+            <h3>Smart Farm Monitoring</h3>
+            <p>
+              Monitor temperature, humidity, soil moisture, and water quality through connected sensors streamed live from your ESP32 greenhouse node.
+            </p>
+            <ul class="feature-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Temperature &amp; humidity tracking</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Soil moisture &amp; TDS raw values</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Read-only pump &amp; fan status</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3>Farmer Management</h3>
+            <p>
+              Create your farmer profile and manage your farm information, location, farm size, farm type, and crop descriptions in one structured view.
+            </p>
+            <ul class="feature-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Dedicated demo farmer profiles</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Editable farm &amp; crop details</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Isolated local workspace per ID</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+              </svg>
+            </div>
+            <h3>Agricultural Inventory</h3>
+            <p>
+              Keep track of seeds, fertilizers, crops, and farming equipment with fast search, category filters, and instant quantity adjustments.
+            </p>
+            <ul class="feature-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Harvests, seeds &amp; fertilizers</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Traditional &amp; modern farm tools</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Browser-saved activity tracking</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section section-soft" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">How It Works</span>
+          <h2 class="section-title">From Setup to Live Insights in Five Simple Steps</h2>
+          <p class="section-subtitle">
+            AgroSathi keeps smart agriculture approachable—no complex external dashboards required.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-number">1</span>
+            <h3>Register as a Farmer</h3>
+            <p>Create your demo farmer workspace right in your browser to explore AgroSathi.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">2</span>
+            <h3>Create Your Farm Profile</h3>
+            <p>Record your farm name, location, size, type, and active crop details.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">3</span>
+            <h3>Connect Your Smart Sensors</h3>
+            <p>Add a read-only HiveMQ WebSocket credential to subscribe to your ESP32 feed.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">4</span>
+            <h3>Monitor Your Farm</h3>
+            <p>View live readings, threshold alerts, and actuator statuses as messages arrive.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">5</span>
+            <h3>Manage Your Inventory</h3>
+            <p>Track seeds, fertilizers, harvested crops, tools, and farm equipment in one place.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-white" id="about">
+      <div class="container about-grid">
+        <div class="about-image-wrap">
+          <img src="assets/images/smart-greenhouse.svg" alt="Interior view of a smart greenhouse showing raised crop beds, drip irrigation, and monitoring unit">
+        </div>
+
+        <div class="about-content">
+          <span class="section-kicker">About AgroSathi</span>
+          <h2>Making Farming Smarter, More Efficient, and Technology-Driven</h2>
+          <p>
+            AgroSathi was created to bridge practical agriculture with modern IoT technology. Instead of forcing growers to juggle complicated spreadsheets and separate sensor apps, AgroSathi brings environmental awareness, farm identity, and resource inventory together inside one calm, easy-to-read interface.
+          </p>
+          <p>
+            Whether you are checking greenhouse temperature and soil moisture from a live ESP32 node or tracking rice seeds, organic fertilizer, and hand tools before planting season, AgroSathi helps farmers make better decisions for a sustainable future.
+          </p>
+
+          <div class="about-pillars">
+            <div class="pillar-box">
+              <strong>Transparent Sensor Data</strong>
+              <span>Never displays fabricated readings—only real MQTT telemetry or a clear waiting state.</span>
+            </div>
+            <div class="pillar-box">
+              <strong>Lightweight &amp; Fast</strong>
+              <span>Pure HTML, CSS, and Vanilla JS running cleanly on desktop and mobile browsers.</span>
+            </div>
+          </div>
+
+          <a href="login.html" class="btn btn-primary btn-lg">Open Farmer Dashboard</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to Explore AgroSathi?</h2>
+            <p>
+              Launch the browser-based demonstration with a preconfigured demo farmer account or register a new demo profile in seconds.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a href="register.html" class="btn btn-white btn-lg">Get Started</a>
+            <a href="login.html" class="btn btn-outline-white btn-lg">Farmer Login</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand brand-light">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </span>
+            <span>AgroSathi</span>
+          </a>
+          <p>Smart Farming. Better Decisions. Sustainable Future.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#about">About</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Farmer Access</h4>
+          <a href="login.html">Farmer Login</a>
+          <a href="register.html">Get Started</a>
+          <a href="dashboard.html">Overview Dashboard</a>
+          <a href="coming-soon.html">Roadmap</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Prototype Notice</h4>
+          <div class="footer-note">
+            This AgroSathi build is a <strong>frontend-only browser prototype</strong>. Demo accounts, farm profiles, and inventory records are stored locally in <code>localStorage</code>. Do not enter real passwords or sensitive personal information.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 AgroSathi Smart Agriculture Platform.</span>
+        <span>Built with HTML, CSS, Vanilla JS &amp; MQTT.js</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

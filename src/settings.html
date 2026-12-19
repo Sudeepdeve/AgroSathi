@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — AgroSathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand brand-light">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </span>
+          <span>AgroSathi</span>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close Sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-farm-pill">
+        <small>Active Farm</small>
+        <strong id="sidebar-farm-name">My Farm</strong>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Workspace</span>
+        <a href="dashboard.html" class="sidebar-link" data-page="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          Overview
+        </a>
+        <a href="monitoring.html" class="sidebar-link" data-page="monitoring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Live Monitoring
+          <span class="sidebar-link-badge">MQTT</span>
+        </a>
+        <a href="farm.html" class="sidebar-link" data-page="farm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/></svg>
+          My Farm
+        </a>
+        <a href="inventory.html" class="sidebar-link" data-page="inventory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          My Inventory
+        </a>
+
+        <span class="nav-section-label">Platform</span>
+        <a href="coming-soon.html" class="sidebar-link" data-page="coming-soon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          Coming Soon
+        </a>
+        <a href="settings.html" class="sidebar-link" data-page="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link sidebar-logout" data-action="logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-title-group">
+            <h1>Settings &amp; MQTT Configuration</h1>
+            <div class="topbar-meta">
+              <span class="topbar-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>
+                <span id="topbar-farm-name">—</span>
+              </span>
+              <span class="topbar-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span id="topbar-date">—</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="sensor-status-pill connecting" id="topbar-sensor-status">
+            <span class="dot dot-pulse"></span>
+            <span>Connecting…</span>
+          </div>
+          <div class="user-chip">
+            <span class="user-avatar" id="topbar-avatar">F</span>
+            <span class="user-name-text" id="topbar-chip-name">Farmer</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- Security Warning -->
+        <div class="alert alert-warning">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+          </svg>
+          <div>
+            <strong>Security Limitation Notice:</strong> Browser-side MQTT credentials (whether in <code>js/mqtt-config.js</code>, <code>sessionStorage</code>, or <code>localStorage</code>) are <strong>publicly inspectable</strong> by anyone using browser DevTools. Never enter your ESP32 device credentials or unrestricted HiveMQ admin credentials here. Create a separate <strong>read-only HiveMQ credential</strong> restricted to subscribing to <code>agrosathi/sensors/greenhouse</code>.
+          </div>
+        </div>
+
+        <section class="dashboard-grid-2">
+          <!-- HiveMQ Read-Only Credentials -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>HiveMQ Cloud Read-Only Credentials</h3>
+                <p>Connects to <code>wss://noblecuckoo-6c3ff992.a01.euc1.aws.hivemq.cloud:8884/mqtt</code></p>
+              </div>
+            </div>
+            <div class="card-body">
+              <form id="mqtt-creds-form" style="display:flex; flex-direction:column; gap:15px;">
+                <div class="form-group">
+                  <label for="mqtt-username" class="form-label">Read-Only HiveMQ Username <span class="required">*</span></label>
+                  <input type="text" id="mqtt-username" class="form-control" placeholder="e.g., agrosathi_web_readonly" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="mqtt-password" class="form-label">Read-Only HiveMQ Password</label>
+                  <input type="password" id="mqtt-password" class="form-control" placeholder="Enter read-only MQTT password">
+                </div>
+
+                <div style="display:flex; align-items:center; gap:9px; font-size:0.86rem; color: var(--text-secondary);">
+                  <input type="checkbox" id="mqtt-remember-local" style="width:16px; height:16px;">
+                  <label for="mqtt-remember-local">Remember in <code>localStorage</code> on this browser (otherwise kept in <code>sessionStorage</code> only)</label>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:4px;">
+                  <button type="submit" class="btn btn-primary">Save &amp; Test Connection</button>
+                  <button type="button" class="btn btn-danger-outline" id="mqtt-clear-btn">Clear Saved Credentials</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Preliminary Thresholds -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Preliminary Farm Condition Thresholds</h3>
+                <p>Configurable limits used on Overview and Live Monitoring pages.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <form id="thresholds-form" style="display:flex; flex-direction:column; gap:15px;">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="th-soil-low" class="form-label">Low Soil Moisture Limit (%)</label>
+                    <input type="number" id="th-soil-low" class="form-control" min="0" max="100" step="1" required>
+                    <span class="form-hint">Below this: "Soil may be dry."</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="th-temp-high" class="form-label">High Temperature Warning (°C)</label>
+                    <input type="number" id="th-temp-high" class="form-control" min="-10" max="70" step="0.5" required>
+                    <span class="form-hint">Above this: "Temperature warning."</span>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="th-hum-high" class="form-label">High Humidity Notice (%)</label>
+                    <input type="number" id="th-hum-high" class="form-control" min="0" max="100" step="1" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="th-tds-high" class="form-label">Elevated TDS Raw Limit</label>
+                    <input type="number" id="th-tds-high" class="form-control" min="0" max="5000" step="10" required>
+                  </div>
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:10px; padding-top:4px;">
+                  <button type="button" class="btn btn-secondary" id="th-reset-btn">Reset Defaults</button>
+                  <button type="submit" class="btn btn-primary">Save Thresholds</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- Account Info -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3>Demo Account &amp; Local Storage Info</h3>
+              <p>Each registered demo farmer has isolated farm profile and inventory keys in <code>localStorage</code>.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="info-kv-grid">
+              <div class="info-kv">
+                <small>Unique Local Farmer ID</small>
+                <strong id="settings-farmer-id" style="font-family: monospace;">—</strong>
+              </div>
+              <div class="info-kv">
+                <small>Demo Email</small>
+                <strong id="settings-email">—</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/mqtt-config.js"></script>
+  <script src="js/mqtt.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

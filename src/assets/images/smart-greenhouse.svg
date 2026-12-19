@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Inside view of a smart greenhouse with sensors and irrigation lines">
+  <defs>
+    <linearGradient id="bgWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf7f0"/>
+      <stop offset="100%" stop-color="#d1edde"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5faf7"/>
+      <stop offset="100%" stop-color="#dcebe2"/>
+    </linearGradient>
+    <linearGradient id="trayGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d744f"/>
+      <stop offset="100%" stop-color="#114b32"/>
+    </linearGradient>
+    <filter id="cardSh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0b3623" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Greenhouse interior light backdrop -->
+  <rect width="800" height="600" fill="url(#bgWall)"/>
+
+  <!-- Arched glass ceiling beams -->
+  <g fill="none" stroke="#ffffff" stroke-width="10" opacity="0.88">
+    <path d="M-40 240 Q400 -40 840 240"/>
+    <path d="M-40 310 Q400 70 840 310"/>
+    <line x1="200" y1="78" x2="200" y2="410"/>
+    <line x1="400" y1="52" x2="400" y2="410"/>
+    <line x1="600" y1="78" x2="600" y2="410"/>
+  </g>
+  <g fill="none" stroke="#9ad4b5" stroke-width="2" opacity="0.7">
+    <path d="M-40 240 Q400 -40 840 240"/>
+    <path d="M-40 310 Q400 70 840 310"/>
+    <line x1="200" y1="78" x2="200" y2="410"/>
+    <line x1="400" y1="52" x2="400" y2="410"/>
+    <line x1="600" y1="78" x2="600" y2="410"/>
+  </g>
+
+  <!-- Warm sunbeams -->
+  <polygon points="180,0 320,0 480,450 280,450" fill="#fef9c3" opacity="0.22"/>
+  <polygon points="460,0 590,0 740,450 560,450" fill="#ffffff" opacity="0.28"/>
+
+  <!-- Floor -->
+  <rect x="0" y="395" width="800" height="205" fill="url(#floorGrad)"/>
+  <line x1="0" y1="395" x2="800" y2="395" stroke="#b9dec9" stroke-width="3"/>
+
+  <!-- Left raised crop bed -->
+  <g filter="url(#cardSh)">
+    <polygon points="36,412 315,412 240,565 -10,565" fill="url(#trayGrad)"/>
+    <polygon points="36,412 315,412 315,428 -10,428" fill="#0d3a27"/>
+    <!-- Irrigation line -->
+    <line x1="40" y1="436" x2="298" y2="436" stroke="#38bdf8" stroke-width="4" stroke-dasharray="10 6" opacity="0.75"/>
+    <!-- Healthy crop clusters -->
+    <g fill="#22a06b">
+      <circle cx="88" cy="396" r="24"/><circle cx="116" cy="392" r="20"/><circle cx="64" cy="402" r="18"/>
+      <circle cx="176" cy="394" r="24"/><circle cx="204" cy="390" r="20"/><circle cx="152" cy="402" r="18"/>
+      <circle cx="264" cy="396" r="22"/><circle cx="288" cy="402" r="17"/>
+      <circle cx="68" cy="472" r="28"/><circle cx="102" cy="466" r="24"/>
+      <circle cx="164" cy="470" r="28"/><circle cx="198" cy="465" r="24"/>
+      <circle cx="238" cy="476" r="22"/>
+    </g>
+    <g fill="#4ade80" opacity="0.8">
+      <ellipse cx="90" cy="382" rx="14" ry="8" transform="rotate(-18 90 382)"/>
+      <ellipse cx="180" cy="380" rx="14" ry="8" transform="rotate(14 180 380)"/>
+      <ellipse cx="266" cy="384" rx="12" ry="7" transform="rotate(-15 266 384)"/>
+      <ellipse cx="74" cy="454" rx="16" ry="9" transform="rotate(-22 74 454)"/>
+      <ellipse cx="170" cy="452" rx="16" ry="9" transform="rotate(18 170 452)"/>
+    </g>
+  </g>
+
+  <!-- Right raised crop bed -->
+  <g filter="url(#cardSh)">
+    <polygon points="485,412 764,412 810,565 560,565" fill="url(#trayGrad)"/>
+    <line x1="502" y1="436" x2="760" y2="436" stroke="#38bdf8" stroke-width="4" stroke-dasharray="10 6" opacity="0.75"/>
+    <g fill="#22a06b">
+      <circle cx="534" cy="396" r="22"/><circle cx="560" cy="392" r="20"/>
+      <circle cx="622" cy="394" r="24"/><circle cx="650" cy="390" r="20"/>
+      <circle cx="712" cy="396" r="24"/><circle cx="738" cy="402" r="18"/>
+      <circle cx="578" cy="472" r="26"/><circle cx="614" cy="466" r="24"/>
+      <circle cx="686" cy="470" r="28"/><circle cx="722" cy="464" r="24"/>
+    </g>
+    <g fill="#4ade80" opacity="0.8">
+      <ellipse cx="538" cy="382" rx="12" ry="7" transform="rotate(16 538 382)"/>
+      <ellipse cx="626" cy="380" rx="14" ry="8" transform="rotate(-16 626 380)"/>
+      <ellipse cx="714" cy="382" rx="14" ry="8" transform="rotate(20 714 382)"/>
+      <ellipse cx="690" cy="452" rx="16" ry="9" transform="rotate(-18 690 452)"/>
+    </g>
+  </g>
+
+  <!-- Center smart monitoring stand -->
+  <g transform="translate(342, 200)" filter="url(#cardSh)">
+    <!-- Stand pole -->
+    <rect x="52" y="138" width="12" height="190" rx="5" fill="#cbd5e1"/>
+    <rect x="30" y="320" width="56" height="14" rx="7" fill="#114b32"/>
+    <!-- Wireless antenna -->
+    <line x1="58" y1="0" x2="58" y2="-28" stroke="#114b32" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="58" cy="-32" r="6" fill="#22a06b"/>
+    <path d="M36 -42 A28 28 0 0 1 80 -42" fill="none" stroke="#22a06b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M22 -55 A44 44 0 0 1 94 -55" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    <!-- Display unit -->
+    <rect x="0" y="0" width="116" height="142" rx="18" fill="#ffffff" stroke="#114b32" stroke-width="3.5"/>
+    <rect x="14" y="16" width="88" height="72" rx="10" fill="#e6f4ec"/>
+    <!-- Mini dashboard bars inside screen -->
+    <rect x="24" y="54" width="12" height="24" rx="3" fill="#22a06b"/>
+    <rect x="42" y="40" width="12" height="38" rx="3" fill="#114b32"/>
+    <rect x="60" y="48" width="12" height="30" rx="3" fill="#34b87f"/>
+    <rect x="78" y="30" width="12" height="48" rx="3" fill="#15803d"/>
+    <!-- Status dot and lines -->
+    <circle cx="28" cy="108" r="6" fill="#22a06b"/>
+    <rect x="42" y="104" width="54" height="8" rx="4" fill="#c3e6d5"/>
+    <rect x="22" y="122" width="72" height="6" rx="3" fill="#e6f4ec"/>
+  </g>
+</svg>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Inventory — AgroSathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand brand-light">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </span>
+          <span>AgroSathi</span>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close Sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-farm-pill">
+        <small>Active Farm</small>
+        <strong id="sidebar-farm-name">My Farm</strong>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Workspace</span>
+        <a href="dashboard.html" class="sidebar-link" data-page="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          Overview
+        </a>
+        <a href="monitoring.html" class="sidebar-link" data-page="monitoring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Live Monitoring
+          <span class="sidebar-link-badge">MQTT</span>
+        </a>
+        <a href="farm.html" class="sidebar-link" data-page="farm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/></svg>
+          My Farm
+        </a>
+        <a href="inventory.html" class="sidebar-link" data-page="inventory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          My Inventory
+        </a>
+
+        <span class="nav-section-label">Platform</span>
+        <a href="coming-soon.html" class="sidebar-link" data-page="coming-soon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          Coming Soon
+        </a>
+        <a href="settings.html" class="sidebar-link" data-page="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link sidebar-logout" data-action="logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Open Navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-title-group">
+            <h1>Agricultural Inventory</h1>
+            <div class="topbar-meta">
+              <span class="topbar-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>
+                <span id="topbar-farm-name">—</span>
+              </span>
+              <span class="topbar-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span id="topbar-farm-location">—</span>
+              </span>
+              <span class="topbar-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span id="topbar-date">—</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn btn-primary btn-sm" id="add-item-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Inventory Item
+          </button>
+          <div class="user-chip">
+            <span class="user-avatar" id="topbar-avatar">F</span>
+            <span class="user-name-text" id="topbar-chip-name">Farmer</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- Summary Cards -->
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </div>
+            <div>
+              <div class="kpi-label">Total Items</div>
+              <div class="kpi-value" id="kpi-total">0</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </div>
+            <div>
+              <div class="kpi-label">Agricultural Products</div>
+              <div class="kpi-value" id="kpi-products">0</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div>
+              <div class="kpi-label">Tools</div>
+              <div class="kpi-value" id="kpi-tools">0</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M7 10a5 5 0 0 1 10 0c0 2.5-2 4.5-5 5-3-.5-5-2.5-5-5Z"/></svg>
+            </div>
+            <div>
+              <div class="kpi-label">Seeds &amp; Fertilizers</div>
+              <div class="kpi-value" id="kpi-seeds-fert">0</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Inventory Table Card -->
+        <section class="card">
+          <div class="card-header">
+            <div class="toolbar" style="width:100%;">
+              <div class="toolbar-filters">
+                <div class="search-input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="search" id="inv-search" class="form-control" placeholder="Search items or descriptions…">
+                </div>
+
+                <select id="inv-category-filter" class="form-control" style="max-width: 230px;" aria-label="Filter by category">
+                  <option value="all">All Categories</option>
+                  <option value="Agricultural Products">Agricultural Products</option>
+                  <option value="Seeds">Seeds</option>
+                  <option value="Fertilizers">Fertilizers</option>
+                  <option value="Agricultural Tools">Agricultural Tools</option>
+                  <option value="Equipment">Equipment</option>
+                </select>
+              </div>
+
+              <span class="badge badge-green" id="inv-showing-count">0 items shown</span>
+            </div>
+          </div>
+
+          <div class="table-responsive" id="inv-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item Name</th>
+                  <th>Category</th>
+                  <th>Quantity</th>
+                  <th>Unit</th>
+                  <th>Description</th>
+                  <th>Date Added</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inv-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="inv-empty-state" style="display:none;">
+            <div class="empty-state-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </div>
+            <h4 id="inv-empty-title">No inventory items yet</h4>
+            <p id="inv-empty-desc">Add seeds, fertilizers, harvested crops, agricultural tools (Hala, Kuto, Kodalo), or equipment to track your farm stock.</p>
+            <button type="button" class="btn btn-primary" id="empty-add-btn">Add First Item</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Item Modal -->
+  <div class="modal-backdrop" id="item-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="item-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="item-modal-title">Add Inventory Item</h3>
+        <button type="button" class="modal-close" id="item-modal-close" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="item-form">
+        <div class="modal-body" style="display:flex; flex-direction:column; gap:15px;">
+          <input type="hidden" id="item-id">
+
+          <div class="form-group">
+            <label for="item-category" class="form-label">Category <span class="required">*</span></label>
+            <select id="item-category" class="form-control" required>
+              <option value="Agricultural Products">Agricultural Products (Paddy, Rice, Wheat, Maize)</option>
+              <option value="Seeds">Seeds (Rice Seeds, Wheat Seeds, Vegetable Seeds)</option>
+              <option value="Fertilizers">Fertilizers (Organic Fertilizer, Chemical Fertilizer, Compost)</option>
+              <option value="Agricultural Tools">Agricultural Tools (Hala, Kuto, Kodalo, Sickle, Spade)</option>
+              <option value="Equipment">Equipment (Water Pump, Sprayer, Irrigation Equipment)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="item-name" class="form-label">Item Name <span class="required">*</span></label>
+            <input type="text" id="item-name" list="item-suggestions" class="form-control" placeholder="e.g., Paddy, Rice Seeds, Kodalo, Water Pump" required>
+            <datalist id="item-suggestions"></datalist>
+            <span class="form-hint">Quick suggestions update automatically based on the selected category.</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="item-qty" class="form-label">Quantity <span class="required">*</span></label>
+              <input type="number" id="item-qty" class="form-control" min="0" step="any" placeholder="0" required>
+            </div>
+            <div class="form-group">
+              <label for="item-unit" class="form-label">Unit <span class="required">*</span></label>
+              <select id="item-unit" class="form-control" required>
+                <option value="kg">kg</option>
+                <option value="g">g</option>
+                <option value="litre">litre</option>
+                <option value="pieces">pieces</option>
+                <option value="bags">bags</option>
+                <option value="units">units</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="item-date" class="form-label">Date Added <span class="required">*</span></label>
+            <input type="date" id="item-date" class="form-control" required>
+          </div>
+
+          <div class="form-group">
+            <label for="item-desc" class="form-label">Description <span class="optional">(optional)</span></label>
+            <textarea id="item-desc" class="form-control" placeholder="Notes on storage location, variety, or condition…"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="item-modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="item-modal-save">Save Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="delete-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="delete-modal-title">Delete Inventory Item</h3>
+        <button type="button" class="modal-close" id="delete-modal-close" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-secondary); font-size:0.95rem;">
+          Are you sure you want to remove <strong id="delete-item-name" style="color: var(--text-primary);">this item</strong> from your inventory? This action cannot be undone.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="delete-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="delete-confirm-btn">Delete Item</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Login — AgroSathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Brand Aside -->
+    <aside class="auth-aside">
+      <div class="auth-aside-top">
+        <a href="index.html" class="brand brand-light">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </span>
+          <span>AgroSathi</span>
+        </a>
+      </div>
+
+      <div class="auth-aside-body">
+        <h1>Welcome Back to Your Smart Farm</h1>
+        <p>Sign in to view your greenhouse telemetry, farm profile, and agricultural inventory workspace.</p>
+        <div class="auth-benefits">
+          <div class="auth-benefit">
+            <span class="auth-benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+            </span>
+            <span>Real-time ESP32 monitoring via HiveMQ Cloud WSS</span>
+          </div>
+          <div class="auth-benefit">
+            <span class="auth-benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            </span>
+            <span>Isolated per-farmer local demo workspace</span>
+          </div>
+          <div class="auth-benefit">
+            <span class="auth-benefit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+            </span>
+            <span>Full CRUD agricultural inventory management</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-aside-foot">
+        Smart Farming. Better Decisions. Sustainable Future.
+      </div>
+    </aside>
+
+    <!-- Login Form Area -->
+    <main class="auth-main">
+      <div class="auth-card">
+        <a href="index.html" class="back-home-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+          </svg>
+          Back to AgroSathi Home
+        </a>
+
+        <div class="auth-card-header">
+          <h2>Farmer Login</h2>
+          <p>Access your browser-based AgroSathi demonstration dashboard.</p>
+        </div>
+
+        <div class="alert alert-warning" style="margin-bottom: 18px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+          </svg>
+          <div>
+            <strong>Demo Prototype Only:</strong> Authentication uses <code>localStorage</code> in this browser and is not secure production authentication. Do not enter real passwords.
+          </div>
+        </div>
+
+        <div id="login-alert" class="alert alert-hidden" role="alert" style="margin-bottom: 16px;"></div>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="login-email" class="form-label">Email Address <span class="required">*</span></label>
+            <input type="email" id="login-email" class="form-control" placeholder="you@example.com" autocomplete="username" required>
+            <span class="form-error" id="login-email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password" class="form-label">Demo Password <span class="required">*</span></label>
+            <input type="password" id="login-password" class="form-control" placeholder="Enter your demo password" autocomplete="current-password" required>
+            <span class="form-error" id="login-password-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top: 6px;">
+            Sign In to Dashboard
+          </button>
+        </form>
+
+        <div class="auth-divider">or try the presentation account</div>
+
+        <div class="demo-box">
+          <div class="demo-box-header">
+            <strong>Presentation Demo Account</strong>
+            <button type="button" id="fill-demo-btn" class="btn btn-secondary btn-sm">Fill Demo</button>
+          </div>
+          <div>Email: <code>demo@agrosathi.local</code></div>
+          <div style="margin-top: 4px;">Password: <code>AgroDemo2026!</code></div>
+        </div>
+
+        <p class="auth-footer-link">
+          New to AgroSathi? <a href="register.html">Register a demo farmer account</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
