@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="AgroSathi Logo">
+  <defs>
+    <linearGradient id="agGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#0f3d21"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="20" y1="14" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#agGrad)"/>
+  <circle cx="46" cy="18" r="5" fill="#fbbf24" opacity="0.95"/>
+  <path d="M18 46C18 30 30 19 46 19C46 35 35 46 18 46Z" fill="url(#leafGrad)"/>
+  <path d="M21 44C27 36 33 30 41 24" stroke="#0f3d21" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="29" cy="36" r="2.2" fill="#0f3d21"/>
+  <circle cx="35" cy="29" r="2" fill="#0f3d21"/>
+  <path d="M18 50H46" stroke="#dcfce7" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+</svg>

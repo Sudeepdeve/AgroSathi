@@ -1,0 +1,477 @@
+{
+    "run_tag": "t1797656185_368",
+    "ran_at": "2026-12-19 10:41:27",
+    "total": 78,
+    "passed": 78,
+    "failed": 0,
+    "results": [
+        {
+            "module": "Health",
+            "test": "GET \/api\/health.php operational",
+            "status": "PASS",
+            "detail": "HTTP 200"
+        },
+        {
+            "module": "Health",
+            "test": "PHP and MySQL clocks synchronized",
+            "status": "PASS",
+            "detail": "skew=0s"
+        },
+        {
+            "module": "Security",
+            "test": ".htaccess blocks \/config\/database.php",
+            "status": "PASS",
+            "detail": "HTTP 403"
+        },
+        {
+            "module": "Security",
+            "test": ".htaccess blocks \/includes\/auth.php",
+            "status": "PASS",
+            "detail": "HTTP 403"
+        },
+        {
+            "module": "Security",
+            "test": ".htaccess blocks \/database\/agrosathi_db.sql",
+            "status": "PASS",
+            "detail": "HTTP 403"
+        },
+        {
+            "module": "Security",
+            "test": ".htaccess blocks \/.env.example",
+            "status": "PASS",
+            "detail": "HTTP 403"
+        },
+        {
+            "module": "Auth",
+            "test": "Register Farmer A (with Nepali Unicode)",
+            "status": "PASS",
+            "detail": "HTTP 201"
+        },
+        {
+            "module": "Security",
+            "test": "Register response never exposes password_hash",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Security",
+            "test": "Password hashed securely in DB",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Auth",
+            "test": "Duplicate email registration rejected (409)",
+            "status": "PASS",
+            "detail": "HTTP 409"
+        },
+        {
+            "module": "Security",
+            "test": "Self-registration as admin blocked (422)",
+            "status": "PASS",
+            "detail": "HTTP 422"
+        },
+        {
+            "module": "Auth",
+            "test": "Register Farmer B",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Auth",
+            "test": "Register Buyer",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Auth",
+            "test": "Invalid login rejected (401)",
+            "status": "PASS",
+            "detail": "HTTP 401"
+        },
+        {
+            "module": "Auth",
+            "test": "Logout succeeds (200)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Auth",
+            "test": "Unauthenticated \/api\/auth\/me.php rejected (401)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Auth",
+            "test": "Login Farmer A succeeds (200)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Session",
+            "test": "Session persists on \/api\/auth\/me.php",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Profile",
+            "test": "Locations returns provinces & Bagmati districts",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Security",
+            "test": "State-changing request without CSRF blocked (403)",
+            "status": "PASS",
+            "detail": "HTTP 403"
+        },
+        {
+            "module": "Profile",
+            "test": "Province\/district mismatch rejected (422)",
+            "status": "PASS",
+            "detail": "HTTP 422"
+        },
+        {
+            "module": "Profile",
+            "test": "Update farmer profile succeeds (200)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Profile",
+            "test": "Retrieve updated profile persists",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Inventory",
+            "test": "Metadata returns categories & units",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Inventory",
+            "test": "Negative quantity rejected (422)",
+            "status": "PASS",
+            "detail": "HTTP 422"
+        },
+        {
+            "module": "Inventory",
+            "test": "Add inventory item (201)",
+            "status": "PASS",
+            "detail": "id=6"
+        },
+        {
+            "module": "Inventory",
+            "test": "Search & filter own inventory",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Inventory",
+            "test": "Ownership: Farmer B cannot read Farmer A item (403)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Inventory",
+            "test": "Ownership: Farmer B cannot update Farmer A item (403)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Inventory",
+            "test": "Ownership: Farmer B cannot delete Farmer A item (403)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Inventory",
+            "test": "Update own inventory quantity (200)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Inventory",
+            "test": "Low-stock auto status computed",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Inventory",
+            "test": "Delete own unused inventory item (200)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Marketplace",
+            "test": "Exceeding available inventory rejected (422)",
+            "status": "PASS",
+            "detail": "HTTP 422"
+        },
+        {
+            "module": "Marketplace",
+            "test": "Cannot list another user inventory (403)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Marketplace",
+            "test": "Create valid listing (201)",
+            "status": "PASS",
+            "detail": "id=5"
+        },
+        {
+            "module": "Marketplace",
+            "test": "Duplicate listing for same inventory rejected (409)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Marketplace",
+            "test": "Public search & price filter works",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Marketplace",
+            "test": "Seller my_listings.php returns listing",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Marketplace",
+            "test": "Seller updates listing price (200)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Self-order rejected (422)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Overselling rejected (422)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Order 1 created (201, total=1425 NPR)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Order creation reserves inventory & deducts listing qty",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Unauthorized third party blocked from order (403)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Buyer cancels pending order (200)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Cancellation restores listing & releases reserved qty",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Order 2 created (201)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Buyer cannot confirm order (403)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Seller transitions order to confirmed",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Seller transitions order to processing",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Seller transitions order to shipped",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Seller transitions order to delivered",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Delivered order atomically deducts inventory (80->60, res=0, listed=30)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Buyer retrieves buyer orders",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Orders",
+            "test": "Seller retrieves seller orders",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Agriculture",
+            "test": "List agriculture categories",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Agriculture",
+            "test": "Search articles distinguishes sample vs official",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Agriculture",
+            "test": "Crops reference data retrieved",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Agriculture",
+            "test": "Non-admin cannot create article (403)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "IoT",
+            "test": "Blynk status returns DEMO MODE & hides tokens",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "IoT",
+            "test": "Register IoT device returns API key once (201)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "IoT",
+            "test": "Out-of-range sensor reading rejected (422)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "IoT",
+            "test": "Ingest reading via X-Device-Key (201)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "IoT",
+            "test": "Blynk sync runs transparently in DEMO MODE",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "IoT",
+            "test": "Farmer B cannot view Farmer A readings (403)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "IoT",
+            "test": "Owner retrieves sensor history & summary",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Notifications",
+            "test": "Retrieve notifications with unread count",
+            "status": "PASS",
+            "detail": "unread=5"
+        },
+        {
+            "module": "Notifications",
+            "test": "Mark single notification as read",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Notifications",
+            "test": "Mark all notifications as read",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Admin",
+            "test": "Farmer blocked from admin dashboard (403)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Admin",
+            "test": "Admin login succeeds (200)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Admin",
+            "test": "Admin dashboard returns stats",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Admin",
+            "test": "Admin lists users without password_hash",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Admin",
+            "test": "Admin creates verified official announcement (201)",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Admin",
+            "test": "Admin views audit logs",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Admin",
+            "test": "Admin views device activity logs",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "module": "Security",
+            "test": "SQL injection probe in search returns safe empty set",
+            "status": "PASS",
+            "detail": ""
+        }
+    ]
+}

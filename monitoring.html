@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live IoT Monitoring — AgroSathi</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container flex flex-wrap justify-between items-center gap-3">
+        <div>
+          <h1>Live IoT Farm Monitoring</h1>
+          <p>Secure Blynk-ready sensor architecture tracking Soil Moisture, Temperature, Humidity, Soil pH, Water Level &amp; Light Intensity.</p>
+        </div>
+        <a href="dashboard.html#monitoring" class="btn btn-gold">Open Full Monitoring Console →</a>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:32px;">
+      <div class="container">
+        <div id="mon-pub-status"></div>
+
+        <div class="card mb-4">
+          <h2 class="card-title">Security-First Sensor Architecture</h2>
+          <p class="card-text mb-3">
+            Agricultural Sensors → <strong>Blynk IoT Cloud</strong> → <strong>PHP Backend (server-side token)</strong> → <strong>MySQL</strong> → AgroSathi Dashboard.
+            Private Blynk tokens are NEVER exposed in browser JavaScript.
+          </p>
+          <div class="grid-3">
+            <div class="sensor-card moisture"><div class="s-head"><span>Soil Moisture</span><span class="badge badge-blue">V0</span></div><div class="s-range mt-2">Range: 0 – 100 % · Auto alert &lt; 25%</div></div>
+            <div class="sensor-card temp"><div class="s-head"><span>Temperature</span><span class="badge badge-gold">V1</span></div><div class="s-range mt-2">Range: -40 – 85 °C</div></div>
+            <div class="sensor-card humidity"><div class="s-head"><span>Humidity</span><span class="badge badge-green">V2</span></div><div class="s-range mt-2">Range: 0 – 100 %</div></div>
+            <div class="sensor-card ph"><div class="s-head"><span>Soil pH</span><span class="badge badge-gray">V3</span></div><div class="s-range mt-2">Range: 0 – 14 pH · Auto alert &lt;5 or &gt;8</div></div>
+            <div class="sensor-card water"><div class="s-head"><span>Water Level</span><span class="badge badge-blue">V4</span></div><div class="s-range mt-2">Range: 0 – 10,000 cm</div></div>
+            <div class="sensor-card light"><div class="s-head"><span>Light Intensity</span><span class="badge badge-gold">V5</span></div><div class="s-range mt-2">Range: 0 – 200,000 lux</div></div>
+          </div>
+        </div>
+
+        <div id="mon-pub-cta" class="card" style="text-align:center;">
+          <h3>Sign in to view your registered devices &amp; sensor history</h3>
+          <p class="text-muted mb-3">AgroSathi never fabricates live sensor data for anonymous visitors.</p>
+          <div class="flex flex-wrap gap-2" style="justify-content:center;">
+            <a href="login.html?next=dashboard.html%23monitoring" class="btn btn-primary">Login to Monitor Devices</a>
+            <a href="register.html" class="btn btn-secondary">Register Account</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/monitoring-public.js"></script>
+</body>
+</html>

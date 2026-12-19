@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agriculture Information — AgroSathi</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Agriculture Information Portal</h1>
+        <p>Practical farming guides, Nepal crop thresholds, and clearly labeled official announcements.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:28px;">
+      <div class="container">
+        <div class="alert alert-warning mb-4">
+          <strong>Transparency Notice:</strong> Entries marked <strong>SAMPLE INFORMATION</strong> or <strong>SAMPLE FARMING GUIDE</strong> are educational demo content. Only entries marked <strong>VERIFIED OFFICIAL ANNOUNCEMENT</strong> come from cited government sources published by AgroSathi administrators.
+        </div>
+
+        <div class="pill-tabs" role="tablist">
+          <button type="button" class="pill-tab active" role="tab" data-tab="articles">Articles &amp; Notices</button>
+          <button type="button" class="pill-tab" role="tab" data-tab="crops">Crop Encyclopedia</button>
+        </div>
+
+        <!-- Articles Panel -->
+        <div id="tab-articles" class="tab-panel active">
+          <div class="toolbar">
+            <input type="search" id="ag-search" placeholder="Search rice, soil pH, drip irrigation...">
+            <select id="ag-category">
+              <option value="">All Categories</option>
+            </select>
+            <select id="ag-type">
+              <option value="">All Content Types</option>
+              <option value="sample_info">Sample Information</option>
+              <option value="farming_guide">Farming Guide</option>
+              <option value="official_announcement">Official Announcement</option>
+            </select>
+            <label class="flex items-center gap-2 text-sm" style="margin:0;white-space:nowrap;">
+              <input type="checkbox" id="ag-verified" style="width:auto;"> Verified Only
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="ag-filter-btn">Filter</button>
+          </div>
+          <div id="ag-grid" class="grid-3"></div>
+        </div>
+
+        <!-- Crops Panel -->
+        <div id="tab-crops" class="tab-panel">
+          <div class="toolbar">
+            <input type="search" id="crop-search" placeholder="Search Rice, Maize, Tomato, Ginger...">
+            <button type="button" class="btn btn-primary btn-sm" id="crop-filter-btn">Search Crops</button>
+          </div>
+          <div id="crop-grid" class="grid-2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="article-modal" class="modal modal-lg">
+    <div class="modal-head">
+      <h2 id="am-title">Article</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-close aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="am-body"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-close>Close</button>
+    </div>
+  </dialog>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/agriculture.js"></script>
+</body>
+</html>

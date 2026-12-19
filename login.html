@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — AgroSathi</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <div class="flex items-center gap-2 mb-3">
+        <img src="assets/logo.svg" alt="AgroSathi" width="36" height="36">
+        <span class="badge badge-gold">जय देश! जय किसान!</span>
+      </div>
+      <h1>Welcome Back</h1>
+      <p class="auth-sub">Sign in with your AgroSathi account. Sessions are verified securely by PHP &amp; MySQL.</p>
+
+      <div id="login-alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" name="email" autocomplete="email" placeholder="farmer@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="login-submit">Sign In</button>
+      </form>
+
+      <div class="auth-footer">
+        New to AgroSathi? <a href="register.html"><strong>Create an account</strong></a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      AgroUI.renderHeader();
+      AgroUI.renderFooter();
+
+      const alertEl = document.getElementById('login-alert');
+      const form = document.getElementById('login-form');
+      const btn = document.getElementById('login-submit');
+      const params = new URLSearchParams(window.location.search);
+
+      if (params.get('reason') === 'auth_required') {
+        AgroUI.showInlineAlert(alertEl, 'Please sign in to access that protected page.', 'warning');
+      }
+
+      // Redirect already-authenticated users cleanly
+      AgroAuth.checkSession().then((session) => {
+        if (session?.user) {
+          const target = session.user.role_name === 'admin' ? 'admin.html' : 'dashboard.html';
+          window.location.replace(target);
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        AgroUI.showInlineAlert(alertEl, '');
+
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        if (!email || !password) {
+          AgroUI.showInlineAlert(alertEl, 'Please enter both email and password.');
+          return;
+        }
+
+        AgroUI.setButtonLoading(btn, true, 'Signing in...');
+        try {
+          const res = await AgroAPI.post('/auth/login.php', { email, password });
+          const user = res.data?.user;
+          AgroUI.toast(`Welcome back, ${user?.full_name || 'User'}!`, 'success');
+
+          const rawNext = params.get('next') || '';
+          const safeNext = /^[a-z0-9_.-]+(\.html)?(#[a-z0-9_-]+)?$/i.test(rawNext) ? rawNext : '';
+          const defaultDest = user?.role_name === 'admin' ? 'admin.html' : 'dashboard.html';
+          window.location.href = safeNext || defaultDest;
+        } catch (err) {
+          AgroUI.showInlineAlert(alertEl, err.formatDetails ? err.formatDetails() : err.message, 'error');
+          AgroUI.setButtonLoading(btn, false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

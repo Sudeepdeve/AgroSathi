@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About AgroSathi — जय देश! जय किसान!</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>About AgroSathi</h1>
+        <p>किसानको साथी, प्रविधिको साथ। Building practical, transparent agricultural technology for Nepal.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="card">
+          <span class="badge badge-gold mb-2">जय देश! जय किसान!</span>
+          <h2 class="card-title" style="font-size:1.35rem;">Our Mission</h2>
+          <p class="card-text">
+            AgroSathi bridges traditional farming wisdom and modern digital tools. Farmers often face limited stock visibility,
+            unfair pricing, unreliable information, and guesswork in irrigation. AgroSathi solves these with one integrated platform:
+            real-time inventory tracking, a fair direct marketplace, verified vs. sample agriculture knowledge, and Blynk-ready IoT monitoring.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-green mb-2">Full-Stack Architecture</span>
+          <h2 class="card-title" style="font-size:1.35rem;">How AgroSathi Works</h2>
+          <p class="card-text">
+            Every page communicates with a secure Core PHP REST API backed by a normalized 27-table MySQL (InnoDB, <code>utf8mb4</code>) database.
+            Authentication uses real server-side PHP sessions with CSRF protection, prepared PDO statements, and strict ownership verification.
+            IoT sensor data flows safely through the backend — never exposing tokens in browser JavaScript.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>End-to-End Technology Flow</h2>
+            <p>Clean separation between presentation, server security, data integrity, and hardware sensors.</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div class="feature-icon">1️⃣</div>
+            <h3 class="card-title">HTML5 / CSS3 / JS</h3>
+            <p class="card-text">Responsive interface calling centralized <code>js/api.js</code> with zero secret storage.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">2️⃣</div>
+            <h3 class="card-title">Core PHP REST API</h3>
+            <p class="card-text">33 structured endpoints enforcing validation, CSRF, rate limits, RBAC, and sessions.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">3️⃣</div>
+            <h3 class="card-title">MySQL (PDO)</h3>
+            <p class="card-text">27 InnoDB tables with foreign keys, atomic order transactions, and full Nepali Unicode.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">4️⃣</div>
+            <h3 class="card-title">Blynk IoT Cloud</h3>
+            <p class="card-text">Server-side Virtual Pin sync (V0–V5) with honest DEMO MODE when live tokens are absent.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="text-align:center;">
+        <h2>Ready to modernize your farm workflow?</h2>
+        <p class="text-muted mb-4">Create a free Farmer or Buyer account and experience AgroSathi live on XAMPP.</p>
+        <div class="flex flex-wrap gap-3" style="justify-content:center;">
+          <a href="register.html" class="btn btn-primary btn-lg">Create Free Account</a>
+          <a href="marketplace.html" class="btn btn-secondary btn-lg">Browse Marketplace</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    AgroUI.renderHeader();
+    AgroUI.renderFooter();
+    AgroAuth.hydrateNavAuth();
+  </script>
+</body>
+</html>
