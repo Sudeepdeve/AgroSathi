@@ -1,4 +1,3 @@
-
 // ==========================================
 // AgroSathi - Agricultural Robot
 // Main Controller: ESP32 DevKit
@@ -40,12 +39,44 @@ float distance = 0.0;
 
 bool carRunning = false;
 bool obstacleDetected = false;
+unsigned long lastTelemetryMillis = 0;
+const unsigned long telemetryIntervalMs = 2000;
+
+// ---------- Stub Helpers (Commit Placeholder) ----------
+
+void stopMotors()
+{
+    digitalWrite(IN1, LOW);
+    digitalWrite(IN2, LOW);
+    digitalWrite(IN3, LOW);
+    digitalWrite(IN4, LOW);
+    analogWrite(ENA, 0);
+    analogWrite(ENB, 0);
+    carRunning = false;
+}
+
+void readSensorsStub()
+{
+    // TODO: Replace with real DHT11 & ultrasonic reads
+    duration = 0;
+    distance = -1.0;
+    obstacleDetected = false;
+}
+
+void syncMobileAppStub()
+{
+    Serial.print("[TELEMETRY] T=");
+    Serial.print(temperature);
+    Serial.print(" H=");
+    Serial.print(humidity);
+    Serial.print(" D=");
+    Serial.println(distance);
+}
 
 // ---------- Setup Function ----------
 
 void setup()
 {
-
     // Initialize Serial Communication
     Serial.begin(115200);
 
@@ -65,13 +96,7 @@ void setup()
     pinMode(ECHO_PIN, INPUT);
 
     // Initialize Motors to OFF
-    digitalWrite(IN1, LOW);
-    digitalWrite(IN2, LOW);
-    digitalWrite(IN3, LOW);
-    digitalWrite(IN4, LOW);
-
-    analogWrite(ENA, 0);
-    analogWrite(ENB, 0);
+    stopMotors();
 
     Serial.println("AgroSathi Robot Initialized!");
 }
@@ -80,10 +105,23 @@ void setup()
 
 void loop()
 {
+    unsigned long now = millis();
 
-    // Motor control logic will go here
+    // Motor control logic stub
+    if (!carRunning || obstacleDetected)
+    {
+        stopMotors();
+    }
 
-    // Sensor reading logic will go here
+    // Sensor reading logic stub
+    readSensorsStub();
 
-    // Communication with mobile application will go here
+    // Communication with mobile application stub
+    if (now - lastTelemetryMillis >= telemetryIntervalMs)
+    {
+        lastTelemetryMillis = now;
+        syncMobileAppStub();
+    }
+
+    delay(50);
 }
