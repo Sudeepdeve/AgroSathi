@@ -67,7 +67,7 @@ AgroSathi is organized around three interconnected components.
 
 ### 1. Digital Agriculture Platform
 
-\<details> \<summary>\<strong>Explore the software platform\</strong>\</summary>
+\<details> <strong>Explore the software platform
 
 The AgroSathi web platform is designed to provide farmers with digital agricultural services.
 
