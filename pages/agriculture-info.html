@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agriculture Information &amp; News — AgroSathi</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body data-page="info">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="../index.html">Home</a> <span>/</span> <span>Agriculture Information</span></div>
+          <h1>Agriculture Information Portal</h1>
+          <p>Educational guides, seasonal crop insights, irrigation basics, and verified external links to official Nepali agricultural institutions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="callout callout-warning mb-3">
+          <i data-lucide="alert-triangle"></i>
+          <span><strong>Important Transparency Notice:</strong> Cards below are clearly labeled <strong>sample/demo entries</strong> for demonstration purposes. AgroSathi does NOT invent government announcements, official subsidy amounts, or scheme dates. For verified government notices, please use the official external portals linked below.</span>
+        </div>
+
+        <!-- Verified External Official Sources -->
+        <div class="grid-3 mb-4">
+          <a href="https://moald.gov.np/" target="_blank" rel="noopener noreferrer" class="card card-hover" style="padding:18px 20px; display:flex; align-items:center; gap:14px;">
+            <div class="card-icon" style="margin-bottom:0;"><i data-lucide="landmark"></i></div>
+            <div>
+              <div style="font-weight:700; color:var(--primary); font-size:0.94rem;">MoALD Nepal <i data-lucide="external-link" style="width:13px;height:13px;display:inline;vertical-align:middle;"></i></div>
+              <div class="text-muted" style="font-size:0.78rem;">Ministry of Agriculture &amp; Livestock</div>
+            </div>
+          </a>
+          <a href="https://narc.gov.np/" target="_blank" rel="noopener noreferrer" class="card card-hover" style="padding:18px 20px; display:flex; align-items:center; gap:14px;">
+            <div class="card-icon green" style="margin-bottom:0;"><i data-lucide="flask-conical"></i></div>
+            <div>
+              <div style="font-weight:700; color:var(--primary); font-size:0.94rem;">NARC Nepal <i data-lucide="external-link" style="width:13px;height:13px;display:inline;vertical-align:middle;"></i></div>
+              <div class="text-muted" style="font-size:0.78rem;">Nepal Agricultural Research Council</div>
+            </div>
+          </a>
+          <a href="https://www.dhm.gov.np/" target="_blank" rel="noopener noreferrer" class="card card-hover" style="padding:18px 20px; display:flex; align-items:center; gap:14px;">
+            <div class="card-icon blue" style="margin-bottom:0;"><i data-lucide="cloud-sun"></i></div>
+            <div>
+              <div style="font-weight:700; color:var(--primary); font-size:0.94rem;">DHM Weather <i data-lucide="external-link" style="width:13px;height:13px;display:inline;vertical-align:middle;"></i></div>
+              <div class="text-muted" style="font-size:0.78rem;">Dept. of Hydrology &amp; Meteorology</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="toolbar">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="info-search" placeholder="Search farming techniques, drip irrigation, pH, diseases, policies..." aria-label="Search articles" />
+          </div>
+          <span class="text-muted" id="info-result-count" style="font-size:0.86rem; font-weight:600;"></span>
+        </div>
+
+        <div class="filter-pills" id="info-category-pills"></div>
+
+        <!-- Articles Grid -->
+        <div class="grid-3" id="info-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/agriculture-info.js"></script>
+</body>
+</html>

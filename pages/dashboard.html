@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmer Dashboard — AgroSathi</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <div id="site-header-mount"></div>
+
+  <div class="dashboard-shell" id="dashboard-shell">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <div class="sidebar-profile">
+        <div class="sidebar-avatar" id="sidebar-user-avatar">RB</div>
+        <div>
+          <div class="sidebar-name" id="sidebar-user-name">Ram Bahadur Gurung</div>
+          <div class="sidebar-role" id="sidebar-user-role">Demo Farmer</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard navigation">
+        <span class="sidebar-nav-label">Workspace</span>
+        <button type="button" class="sidebar-link active" data-dash-tab="overview">
+          <i data-lucide="layout-dashboard"></i> Overview
+        </button>
+        <button type="button" class="sidebar-link" data-dash-tab="profile">
+          <i data-lucide="user-circle"></i> My Profile
+        </button>
+        <button type="button" class="sidebar-link" data-dash-tab="inventory">
+          <i data-lucide="boxes"></i> My Inventory
+        </button>
+        <button type="button" class="sidebar-link" data-dash-tab="listings">
+          <i data-lucide="store"></i> My Listings
+        </button>
+
+        <span class="sidebar-nav-label">Platform</span>
+        <a class="sidebar-link" href="marketplace.html">
+          <i data-lucide="shopping-bag"></i> Marketplace
+        </a>
+        <a class="sidebar-link" href="live-monitoring.html">
+          <i data-lucide="activity"></i> Live Monitoring
+        </a>
+        <a class="sidebar-link" href="agriculture-info.html">
+          <i data-lucide="newspaper"></i> Agriculture Info
+        </a>
+
+        <span class="sidebar-nav-label">Account</span>
+        <button type="button" class="sidebar-link" data-dash-tab="settings">
+          <i data-lucide="settings"></i> Settings
+        </button>
+        <button type="button" class="sidebar-link danger" id="dash-logout-btn">
+          <i data-lucide="log-out"></i> Logout
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <!-- Guest Preview Banner -->
+      <div class="callout callout-info mb-3 hidden" id="dash-guest-banner">
+        <i data-lucide="info"></i>
+        <div class="flex-between flex-wrap" style="width:100%; gap:12px;">
+          <span>You are previewing the Farmer Dashboard in <strong>Guest Demo Mode</strong>. Sign in to personalize your session.</span>
+          <div class="flex gap-1">
+            <button type="button" class="btn btn-primary btn-xs" id="dash-quick-demo-login">One-Click Demo Sign In</button>
+            <a href="login.html" class="btn btn-outline btn-xs">Login Page</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-topbar">
+        <div class="flex" style="align-items:center; gap:12px;">
+          <button type="button" class="icon-btn dash-mobile-toggle" id="dash-mobile-open" aria-label="Toggle dashboard menu">
+            <i data-lucide="panel-left"></i>
+          </button>
+          <div>
+            <h1>Welcome, <span id="dash-welcome-name">Ram Bahadur Gurung</span> 👋</h1>
+            <p class="ne-text">जय देश! जय किसान! — Manage your farm inventory, listings &amp; smart monitoring.</p>
+          </div>
+        </div>
+        <div class="flex gap-1 flex-wrap">
+          <a href="live-monitoring.html" class="btn btn-outline btn-sm"><i data-lucide="activity"></i> Live Sensors</a>
+          <a href="marketplace.html" class="btn btn-primary btn-sm"><i data-lucide="shopping-bag"></i> Marketplace</a>
+        </div>
+      </div>
+
+      <!-- PANEL 1: OVERVIEW -->
+      <section class="dash-panel active" id="panel-overview">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Total Inventory Items</div>
+              <div class="kpi-value" id="kpi-inventory-count">0</div>
+              <div class="kpi-sub">Tracked locally</div>
+            </div>
+            <div class="kpi-icon"><i data-lucide="boxes"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Marketplace Listings</div>
+              <div class="kpi-value" id="kpi-listings-count">0</div>
+              <div class="kpi-sub">Live on demo market</div>
+            </div>
+            <div class="kpi-icon" style="background:var(--accent-soft); color:#3F6212;"><i data-lucide="store"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Cart Summary</div>
+              <div class="kpi-value" id="kpi-cart-count">0</div>
+              <div class="kpi-sub" id="kpi-cart-sub">No items yet</div>
+            </div>
+            <div class="kpi-icon" style="background:var(--info-bg); color:var(--info);"><i data-lucide="shopping-cart"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Live Sensor Status</div>
+              <div class="kpi-value" style="font-size:1.35rem; margin-top:4px;">Optimal</div>
+              <div class="kpi-sub">DEMO • 56% Moisture</div>
+            </div>
+            <div class="kpi-icon" style="background:var(--secondary-soft); color:var(--secondary-dark);"><i data-lucide="activity"></i></div>
+          </div>
+        </div>
+
+        <div class="dash-two-col">
+          <div class="card">
+            <div class="flex-between mb-2">
+              <h3 style="color:var(--primary); font-size:1.08rem;">Today's Farm Trend (Simulated)</h3>
+              <a href="live-monitoring.html" class="btn btn-ghost btn-xs">Full Monitor →</a>
+            </div>
+            <div class="chart-canvas-wrap"><canvas id="dash-mini-chart"></canvas></div>
+          </div>
+
+          <div class="card">
+            <h3 style="color:var(--primary); font-size:1.08rem; margin-bottom:14px;">Quick Actions</h3>
+            <div class="quick-actions-grid">
+              <button type="button" class="quick-action-btn" data-dash-tab="inventory">
+                <i data-lucide="plus-circle"></i>
+                <span>Add Inventory</span>
+              </button>
+              <button type="button" class="quick-action-btn" data-dash-tab="listings">
+                <i data-lucide="tag"></i>
+                <span>Create Listing</span>
+              </button>
+              <a href="live-monitoring.html" class="quick-action-btn">
+                <i data-lucide="radar"></i>
+                <span>Check IoT Sensors</span>
+              </a>
+              <button type="button" class="quick-action-btn" data-dash-tab="profile">
+                <i data-lucide="user-pen"></i>
+                <span>Edit Profile</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="flex-between mb-2">
+            <h3 style="color:var(--primary); font-size:1.08rem;">Recent Activities</h3>
+            <span class="badge badge-muted">Local Demo Log</span>
+          </div>
+          <div class="activity-list" id="dash-activity-list"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: MY PROFILE -->
+      <section class="dash-panel" id="panel-profile">
+        <div class="card" style="max-width:740px;">
+          <h2 style="font-size:1.35rem; color:var(--primary); margin-bottom:6px;">My Farmer Profile</h2>
+          <p class="text-muted mb-3" style="font-size:0.88rem;">Update your demo profile information. Changes persist in browser localStorage.</p>
+          <form id="profile-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="prof-name">Full Name</label>
+                <input class="form-control" id="prof-name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-email">Email Address</label>
+                <input class="form-control" id="prof-email" disabled style="background:var(--bg-alt);" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="prof-phone">Phone Number</label>
+                <input class="form-control" id="prof-phone" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-address">Address / District</label>
+                <input class="form-control" id="prof-address" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="prof-farm-name">Farm Name</label>
+                <input class="form-control" id="prof-farm-name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-farm-size">Farm Area</label>
+                <input class="form-control" id="prof-farm-size" placeholder="e.g., 12 Ropani" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-crop">Primary Crops</label>
+              <input class="form-control" id="prof-crop" placeholder="e.g., Tomatoes, Apples, Mandarin Oranges" />
+            </div>
+            <button type="submit" class="btn btn-primary"><i data-lucide="save"></i> Save Profile Changes</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- PANEL 3: MY INVENTORY -->
+      <section class="dash-panel" id="panel-inventory">
+        <div class="flex-between flex-wrap mb-3" style="gap:12px;">
+          <div>
+            <h2 style="font-size:1.35rem; color:var(--primary);">My Inventory</h2>
+            <p class="text-muted" style="font-size:0.88rem;">Add, edit, search, filter, delete stock, or convert items directly into marketplace listings.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-add-inventory">
+            <i data-lucide="plus"></i> Add Product
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="inv-search" placeholder="Search inventory items..." aria-label="Search inventory" />
+          </div>
+          <select id="inv-category-filter" class="form-control" style="width:auto; min-width:170px;" aria-label="Filter inventory category">
+            <option value="All">All Categories</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Grains">Grains</option>
+            <option value="Fresh Vegetables">Fresh Vegetables</option>
+            <option value="Seasonal Fruits">Seasonal Fruits</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Quality</th>
+                <th>Updated</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL 4: MY LISTINGS -->
+      <section class="dash-panel" id="panel-listings">
+        <div class="flex-between flex-wrap mb-3" style="gap:12px;">
+          <div>
+            <h2 style="font-size:1.35rem; color:var(--primary);">My Marketplace Listings</h2>
+            <p class="text-muted" style="font-size:0.88rem;">Demo listings published here appear immediately on the public Marketplace page.</p>
+          </div>
+          <div class="flex gap-1">
+            <a href="marketplace.html" class="btn btn-outline btn-sm"><i data-lucide="external-link"></i> View Marketplace</a>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-create-listing"><i data-lucide="plus"></i> Create Listing</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Listing</th>
+                <th>Price</th>
+                <th>Selling Qty</th>
+                <th>Location</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="listings-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL 5: SETTINGS -->
+      <section class="dash-panel" id="panel-settings">
+        <div class="card" style="max-width:680px;">
+          <h2 style="font-size:1.35rem; color:var(--primary); margin-bottom:6px;">Demo Preferences &amp; Alert Settings</h2>
+          <p class="text-muted mb-3" style="font-size:0.88rem;">Customize sample notification thresholds saved locally in your browser.</p>
+          <form id="settings-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="set-moisture">Low Soil Moisture Warning (%)</label>
+                <input class="form-control" type="number" id="set-moisture" min="10" max="80" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="set-temp">High Temperature Warning (°C)</label>
+                <input class="form-control" type="number" id="set-temp" min="20" max="45" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="set-water">Low Water Tank Alert (%)</label>
+              <input class="form-control" type="number" id="set-water" min="5" max="60" style="max-width:220px;" />
+            </div>
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="set-sms" />
+                <span>Enable simulated SMS / alert toast previews</span>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm"><i data-lucide="save"></i> Save Preferences</button>
+          </form>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:28px 0;" />
+          <h3 style="font-size:1.05rem; color:var(--danger); margin-bottom:8px;">Reset Local Demo Data</h3>
+          <p class="text-muted mb-2" style="font-size:0.86rem;">Restore default sample inventory, listings, cart, and activities back to initial presentation state.</p>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="btn-reset-demo"><i data-lucide="rotate-ccw"></i> Reset All Demo Data</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/inventory.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

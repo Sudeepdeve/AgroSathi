@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace — AgroSathi Smart Agriculture Platform</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body data-page="marketplace">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="../index.html">Home</a> <span>/</span> <span>Marketplace</span></div>
+          <h1>Agricultural Marketplace</h1>
+          <p>Discover sample produce from farmers across Nepal — filter categories, sort prices, inspect crop details, and test the live shopping cart drawer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="callout callout-info mb-3">
+          <i data-lucide="info"></i>
+          <span><strong>Frontend Demonstration:</strong> All products, farmer names, prices, and stock counts are sample data. No real payments are processed and no actual orders are placed. Listings created inside the Farmer Dashboard appear here automatically!</span>
+        </div>
+
+        <!-- Search & Sort Toolbar -->
+        <div class="toolbar">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="market-search" placeholder="Search apples, स्याउ, rice, धान, Mustang, Chitwan..." aria-label="Search products" />
+          </div>
+          <select id="market-sort" class="form-control" style="width:auto; min-width:190px;" aria-label="Sort products">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="qty-desc">Stock: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+          <button type="button" class="btn btn-primary" data-open-cart>
+            <i data-lucide="shopping-cart"></i> View Cart (<span data-cart-count>0</span>)
+          </button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex-between flex-wrap mb-2" style="gap:10px;">
+          <div class="filter-pills" id="market-category-pills" style="margin-bottom:0;"></div>
+          <span class="text-muted" id="market-result-count" style="font-size:0.86rem; font-weight:600;"></span>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid mt-3" id="marketplace-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/marketplace.js"></script>
+</body>
+</html>
