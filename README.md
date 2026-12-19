@@ -1,2 +1,0 @@
-# AgroSathi
-Hackathon Project 
